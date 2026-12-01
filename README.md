@@ -564,13 +564,6 @@ gh attestation verify newrelic-video-hls.X.Y.Z.min.js --repo newrelic/video-hls-
 
 This confirms the file was built by the official release workflow and has not been tampered with after publishing.
 
-### npm provenance
-
-```bash
-npm install @newrelic/video-hls
-npm audit signatures
-```
-
 ---
 
 ## Contribute
