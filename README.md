@@ -30,6 +30,7 @@ The New Relic HLS.js Tracker provides comprehensive video analytics for applicat
 - [API Reference](#api-reference)
 - [Bitrate Metrics](#bitrate-metrics)
 - [Data Model](#data-model)
+- [Verifying release integrity](#verifying-release-integrity)
 - [Support](#support)
 - [Contribute](#contribute)
 - [License](#license)
@@ -524,6 +525,53 @@ If the issue has been confirmed as a bug or is a feature request, please file a 
 - [New Relic Community](https://discuss.newrelic.com): The best place to engage in troubleshooting questions
 - [New Relic University](https://learn.newrelic.com): A range of online training for New Relic users of every level
 - [New Relic Technical Support](https://support.newrelic.com): 24/7/365 ticketed support. Read more about our [Technical Support Offerings](https://docs.newrelic.com/docs/licenses/license-information/general-usage-licenses/support-plan)
+
+## Verifying release integrity
+
+Every release attaches an `integrity-manifest.json` to its [GitHub Release](https://github.com/newrelic/video-hls-js/releases) page containing SHA-384 and SHA-256 digests of the published CDN files.
+
+### Browser SRI (Subresource Integrity)
+
+Use the `sha384` value from the manifest as the `integrity` attribute when loading the script from the CDN:
+
+```html
+<script
+  src="https://download.newrelic.com/media-agents/browser/hls-js/newrelic-video-hls.X.Y.Z.min.js"
+  integrity="sha384-<value from integrity-manifest.json>"
+  crossorigin="anonymous">
+</script>
+```
+
+### Manual hash verification
+
+```bash
+# Download the file and manifest
+curl -O https://download.newrelic.com/media-agents/browser/hls-js/newrelic-video-hls.X.Y.Z.min.js
+curl -L -O https://github.com/newrelic/video-hls-js/releases/download/vX.Y.Z/integrity-manifest.json
+
+# Verify SHA-384 matches the manifest
+openssl dgst -sha384 -binary newrelic-video-hls.X.Y.Z.min.js | openssl base64 -A
+# Compare output with the sha384 value in integrity-manifest.json
+```
+
+### Sigstore attestation
+
+For releases published via GitHub Actions, verify the build provenance using the [GitHub CLI](https://cli.github.com):
+
+```bash
+gh attestation verify newrelic-video-hls.X.Y.Z.min.js --repo newrelic/video-hls-js
+```
+
+This confirms the file was built by the official release workflow and has not been tampered with after publishing.
+
+### npm provenance
+
+```bash
+npm install @newrelic/video-hls
+npm audit signatures
+```
+
+---
 
 ## Contribute
 
