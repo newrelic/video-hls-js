@@ -1,20 +1,6 @@
-## 2.2.0 (2026-12-02)
-- **chore: Add codeowners**
-- **chore: add npm-release deployment environment to publish job**
-- **chore: add release integrity verification steps to README (#37)**
-- **chore: Add s3 upload file**
-- **chore: add scheduled CDN integrity monitor (#31)**
-- **chore: pin GitHub Actions to commit SHAs, add Dependabot and npm provenance**
-- **chore: read workflow inputs from environment variables**
-- **chore: remove environment from caller jobs — moved to video-core-js (#41)**
-- **chore: remove name from uses job in s3-upload.yml (#40)**
-- **chore: restructure release flow — tag only, delegate release creation to video-core-js (#30)**
-- **chore: Update version**
-- **chore: update video-core-js SHA pin to include environment fix (PR #141) (#42)**
-- **chore: update video-core-js SHA pin to latest master (#39)**
-- **chore: bump actions/create-github-app-token**
-- **chore: bump the github-actions group with 2 updates (#35)**
-- **feat: Google IMA DAI ad tracking for hls.js (#34)**
+## [2.2.0](https://github.com/newrelic/video-hls-js/compare/v2.1.1...v2.2.0) (2026-12-02)
+
+- **New feature: Google IMA DAI ad tracking for hls.js**
 
 ## [2.1.1](https://github.com/newrelic/video-hls-js/compare/v2.1.0...v2.1.1) (2026-10-30)
 
