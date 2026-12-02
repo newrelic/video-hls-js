@@ -25,7 +25,7 @@ jobs:
   upload:
     name: Upload to S3
     environment: s3-publish
-    uses: newrelic/video-core-js/.github/workflows/s3-upload.yml@d7efb9537806eb49cb8e52a257c5b37cdd02f946 # master
+    uses: newrelic/video-core-js/.github/workflows/s3-upload.yml@d7765bfb7433c5d18c1bfc157d189de8e7bc3951 # master
     with:
       release-tag: ${{ inputs.release-tag }}
       s3-path: 'media-agents/browser/hls-js'
