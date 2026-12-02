@@ -11,7 +11,6 @@ permissions:
 
 jobs:
   build-and-publish:
-    environment: npm-release
     uses: newrelic/video-core-js/.github/workflows/npm-publish.yml@d7765bfb7433c5d18c1bfc157d189de8e7bc3951 # master
     with:
       s3-path: 'media-agents/browser/hls-js'
