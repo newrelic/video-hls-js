@@ -1,3 +1,6 @@
+## [2.2.1](https://github.com/newrelic/video-hls-js/compare/v2.2.0...v2.2.1) (2026-12-03)
+- **fix: Update video-core version to v5.2.0**
+
 ## [2.2.0](https://github.com/newrelic/video-hls-js/compare/v2.1.1...v2.2.0) (2026-12-02)
 
 - **New feature: Google IMA DAI ad tracking for hls.js**
