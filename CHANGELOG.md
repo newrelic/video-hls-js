@@ -1,3 +1,8 @@
+## <small>2.2.1 (2026-12-03)</small>
+- **fix: Update video-core version to v5.2.0**
+- **chore: fix cross-spawn critical vulnerability in lockfile (#44)**
+- **chore: update video-core-js SHA to include PR #142 (#46)**
+
 ## [2.2.0](https://github.com/newrelic/video-hls-js/compare/v2.1.1...v2.2.0) (2026-12-02)
 
 - **New feature: Google IMA DAI ad tracking for hls.js**
